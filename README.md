@@ -1,8 +1,34 @@
 # PhageScan classifier study
 
-This repository accompanies *Point-of-need, field compatible, colorimetric phage screening platform for rapid susceptibility profiling of multidrug resistant bacteria*. It covers the AI and automated image-analysis part of the paper, including a three-class RGB demonstration and a binary convolutional neural network (CNN) evaluation. The DOI link will be added as soon as the paper is published.
+This repository accompanies *Point-of-need, field compatible, colorimetric phage screening platform for rapid susceptibility profiling of multidrug resistant bacteria*. It brings together the PhageScan mobile app, its classification API, and the paper's AI and image-analysis work, including the three-class RGB demonstration and the binary convolutional neural network (CNN) evaluation. The DOI link will be added as soon as the paper is published.
 
-## Setup
+## Run the PhageScan app
+
+PhageScan captures or uploads a 96-well plate photo, sends it to the API for well segmentation and classification, and displays the predictions in an 8 × 12 grid. Users can save results to Firebase as part of an experiment.
+
+1. Set up the backend in a Python 3.11 environment. From the repository root, run the following commands.
+
+   ```sh
+   cd api
+   python -m pip install -r requirements.txt
+   python -m uvicorn main:app --host 0.0.0.0 --port 8000
+   ```
+
+2. In a second terminal, start the mobile app from the repository root using Node.js and npm.
+
+   ```sh
+   cd app
+   npm ci
+   npm start
+   ```
+
+3. Open Expo Go or a simulator. For a physical device, put the phone and the API computer on the same Wi-Fi network. Sign in, open **Scanner**, and capture or select a local plate photo. Choose **Analyze Image (Binary)** or **Analyze Image (Multi-Class)**.
+
+The [mobile app guide](app/README.md) covers Firebase and API connection settings. The [API guide](api/README.md) covers direct requests and tests with a locally supplied plate photo.
+
+The app's Binary mode uses the Keras checkpoint in `api/models/`. Its Multi-Class button selects the API's three-class RGB rule with cutoffs of 10 and 25. The API also offers a four-class Keras model through `model_type=multiclass`. The paper's CNN evaluation uses the PyTorch checkpoint below, and its standalone RGB demonstration uses cutoffs of 60 and 160.
+
+## Set up the paper's evaluation tools
 
 Use Python 3.12. From the repository root, install the dependencies in a Python environment for this project.
 
@@ -35,3 +61,7 @@ python rgb_demo/phagescan_rgb_3class.py
 The script reads the 96 well crops in `rgb_demo/segmented_wells/` and writes `rgb_demo/outputs/rgb_predictions.csv`. Compare it with [`rgb_demo/expected_results.csv`](rgb_demo/expected_results.csv), which records 40 Effective, 16 Moderately Effective, and 40 Ineffective predictions along with the RGB peak values and distances.
 
 The rule uses cutoffs of 60 and 160 for the distance between RGB channel peaks. An unreadable or completely black image stops the batch and identifies the affected file. The script saves the CSV once it has scored the full batch.
+
+## Acknowledgements
+
+Sama Al-Oda developed the PhageScan mobile app.
