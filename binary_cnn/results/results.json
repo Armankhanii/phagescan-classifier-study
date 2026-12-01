@@ -1,0 +1,21 @@
+{
+  "test": {
+    "group": "tsb_2024-07-03",
+    "n": 144,
+    "effective": 48,
+    "ineffective": 96,
+    "tp": 48,
+    "tn": 96,
+    "fp": 0,
+    "fn": 0,
+    "accuracy": 1.0,
+    "sensitivity": 1.0,
+    "specificity": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "roc_auc": 1.0,
+    "average_precision": 1.0,
+    "cross_entropy": 0.004402918534146415
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "design": "11 folds with nine training groups, one validation group and one test group",
+  "manifest": "data/dataset_manifest.csv",
+  "manifest_sha256": "f9eb8877068ce09e354fead62e08794bd186c83700dd6109a1ef777a4965bb4a",
+  "checkpoint_selection": "Epoch 30 fixed before training. Validation metrics are recorded for learning curves.",
+  "class_order": [
+    "Ineffective",
+    "Effective"
+  ],
+  "positive_class": "Effective",
+  "decision_rule": "argmax (probability > 0.5 for Effective)",
+  "seed": 42,
+  "epochs": 30,
+  "batch_size": 16,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "adam_epsilon": 1e-07,
+  "loss": "unweighted cross-entropy",
+  "augmentation": "none",
+  "architecture": "valid 3x3 convolutions of width 16 and 32 with ReLU and 2x2 max pooling; global average pooling; dropout; two logits",
+  "parameters": 5154,
+  "dropout": 0.3,
+  "preprocessing": "128 x 128 bilinear resize; BGR channels scaled by 255",
+  "python": "3.12.9",
+  "pytorch": "2.13.0+cu130",
+  "device": "NVIDIA GeForce RTX 3050",
+  "cuda_fp16_autocast_with_gradient_scaling": true,
+  "deterministic_algorithms": true,
+  "split_selection": "Validation is the next chronological capture group, wrapping at the last group.",
+  "release": "One held-out group, supplied for testing",
+  "test_group": "tsb_2024-07-03",
+  "test_samples": 144,
+  "checkpoint": {
+    "path": "checkpoints/tsb_2024-07-03/model.pt",
+    "sha256": "4b79e984efd144ce854c713f26a8aabdbca85eaf072e8b80c432f526f4e7cbcf",
+    "epoch": 30
+  }
+}
