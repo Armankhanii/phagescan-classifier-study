@@ -1,0 +1,42 @@
+{
+  "test": {
+    "group": "overall",
+    "n": 2107,
+    "effective": 1056,
+    "ineffective": 1051,
+    "tp": 1039,
+    "tn": 1051,
+    "fp": 0,
+    "fn": 17,
+    "accuracy": 0.9919316563834836,
+    "sensitivity": 0.9839015151515151,
+    "specificity": 1.0,
+    "balanced_accuracy": 0.9919507575757576,
+    "precision": 1.0,
+    "f1": 0.9918854415274463,
+    "roc_auc": 0.9989575224173225,
+    "average_precision": 0.999390280483675,
+    "cross_entropy": 0.030299109975384327
+  },
+  "validation_at_epoch_30": {
+    "group": "overall",
+    "n": 2107,
+    "effective": 1056,
+    "ineffective": 1051,
+    "tp": 1039,
+    "tn": 1051,
+    "fp": 0,
+    "fn": 17,
+    "accuracy": 0.9919316563834836,
+    "sensitivity": 0.9839015151515151,
+    "specificity": 1.0,
+    "balanced_accuracy": 0.9919507575757576,
+    "precision": 1.0,
+    "f1": 0.9918854415274463,
+    "roc_auc": 0.9990863679612491,
+    "average_precision": 0.9994072686031794,
+    "cross_entropy": 0.027831009235072424
+  },
+  "mean_group_test_accuracy": 0.9919790179279708,
+  "mean_group_validation_accuracy_at_epoch_30": 0.99115996350944
+}

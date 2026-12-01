@@ -2,3 +2,6 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 outputs/
+!/binary_cnn/outputs/
+/binary_cnn/outputs/*
+!/binary_cnn/outputs/reference_training/

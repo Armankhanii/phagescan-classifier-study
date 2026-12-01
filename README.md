@@ -22,6 +22,10 @@ The **TSB group captured on July 3, 2024** (`tsb_2024-07-03`) is available **for
 
 The reference result for this group is **100% accuracy** and **100% specificity**, with 48 true positives, 96 true negatives, and zero errors. Effective is the positive class. This group is one of the 11 held-out groups reported in the paper.
 
+## Full 11-fold CNN study records
+
+The [training and validation history](binary_cnn/outputs/reference_training/epoch_histories.csv) reports accuracy and cross-entropy loss at each of the 30 epochs for all 11 folds. The [full study results](binary_cnn/results/all_folds/) include the fold and sample assignments, test and validation predictions, and overall and per-group metrics. Across all 11 held-out groups, the CNN achieved **99.19% test accuracy** and **100% specificity** on 2,107 crops.
+
 ## Run the three-class RGB demo
 
 ```sh
