@@ -84,7 +84,11 @@ npm install
 
 ### Firebase setup
 
-Firebase config is in `lib/firebaseConfig.ts`. Replace with your own project credentials for a new deployment. The bundled config points to the `phagescan-5c4eb` Firebase project.
+Before starting or building the app, copy [`.env.example`](.env.example) to `.env.local` in this directory. In the Firebase console, register a web app in the project you want to use and copy its Firebase SDK configuration values into `.env.local`. The messaging sender ID and measurement ID are optional.
+
+Enable Email/Password sign-in and set up Cloud Firestore and Cloud Storage in that project. Configure Firestore and Storage Security Rules for the access and sharing your deployment needs.
+
+Git ignores `.env.local`. Expo embeds `EXPO_PUBLIC_` values in the app bundle, so use Firebase client configuration values only. For a distributed build, the builder supplies these settings and users sign in normally after installation.
 
 ### API setup (local development)
 

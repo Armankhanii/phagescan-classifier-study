@@ -9,17 +9,25 @@ import { getFirestore } from "firebase/firestore";
 import { getStorage } from "firebase/storage";
 import { Platform } from "react-native";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyCuQ1ygY4iQ0cJvJXREqe9ijYjvPvcXhvY",
-  authDomain: "phagescan-5c4eb.firebaseapp.com",
-  projectId: "phagescan-5c4eb",
-  storageBucket: "phagescan-5c4eb.firebasestorage.app",
-  messagingSenderId: "254586623533",
-  appId: "1:254586623533:web:6c94ccab9fc9f55dff8aa4",
-  measurementId: "G-9B5NKL8KXQ",
+const requiredFirebaseConfig = {
+  apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID,
 };
 
-const app = initializeApp(firebaseConfig);
+if (Object.values(requiredFirebaseConfig).some((value) => !value?.trim())) {
+  throw new Error(
+    "Firebase configuration is incomplete. Copy app/.env.example to app/.env.local and fill in the required values.",
+  );
+}
+
+const app = initializeApp({
+  ...requiredFirebaseConfig,
+  messagingSenderId: process.env.EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  measurementId: process.env.EXPO_PUBLIC_FIREBASE_MEASUREMENT_ID,
+});
 
 const auth = initializeAuth(app, {
   persistence:
